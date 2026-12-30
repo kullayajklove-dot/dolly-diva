@@ -118,8 +118,8 @@ async function sendOrder(){
  const msg=`สวัสดีค่ะ Dolly Diva ♡ ขอPre-orderสินค้าค่ะ\n\n${lines.join("\n")}\n\nยอดรวมสินค้า: ${money(total)} (ยังไม่รวมค่าส่ง)\nชื่อ: ${name}\nเบอร์โทร: ${phone}\nที่อยู่: ${address}\nหมายเหตุ: ${document.getElementById("extra").value.trim()||"-"}\n\nรบกวนร้านตรวจสอบสินค้าและแจ้งยอดชำระด้วยค่ะ`;
  try{await navigator.clipboard.writeText(msg);alert("คัดลอกรายการสั่งซื้อแล้วค่ะ กดวางข้อความใน LINE แล้วส่งให้ร้านได้เลย");}
  catch(e){prompt("คัดลอกข้อความรายการสั่งซื้อด้านล่าง แล้วนำไปวางใน LINE:",msg)}
- window.location.href="https://line.me/R/ti/p/@aon2548kullaya";
-}
+
+window.location.href="https://line.me/ti/p/Q2WjOFEzwF";
 render();
 </script>
 </body>
