@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#86e2d2">
+<title>Dolly Diva | Pre-order Boutique</title>
+<style>
+:root{--mint:#86e2d2;--mint-deep:#37bda9;--mint-pale:#e6faf5;--ink:#101714;--muted:#65736d;--line:#c9e5dd;--cream:#f8fbf8;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,"Noto Sans Thai",sans-serif}
+header{background:linear-gradient(135deg,#7bdac9,#b9f1e5);padding:25px 18px 22px;text-align:center;border-bottom:1px solid #67cdbb}
+.logo{display:block;width:min(190px,42vw);height:auto;margin:0 auto 12px;border-radius:50%;box-shadow:0 12px 30px #123b3020}
+.tag{font-size:11px;letter-spacing:3px;color:#183b32;font-weight:700}
+nav{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+nav a,.pill,button{border:1px solid #9bd8ca;border-radius:999px;padding:10px 15px;background:#fafffd;color:#153d33;text-decoration:none;font-size:13px;cursor:pointer;transition:.18s}
+nav a:hover,.pill.active,button.primary{background:#111b17;color:#b8f3e5;border-color:#111b17}
+.wrap{max-width:1100px;margin:auto;padding:24px 16px 90px}
+.intro{text-align:center;margin:12px 0 24px}
+.intro h1{font-family:Georgia,serif;font-weight:normal;font-size:clamp(25px,5vw,34px);letter-spacing:.5px;margin:0 0 8px}
+.intro p{color:var(--muted);font-size:14px;margin:0}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:22px 0}
+.filters{display:flex;gap:8px;flex-wrap:wrap}.cart-open{font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+.product{background:white;border:1px solid var(--line);border-radius:5px;overflow:hidden;box-shadow:0 8px 24px #163c3010}
+.photo{height:170px;background:linear-gradient(145deg,#d9f5ed,#effaf5);display:grid;place-items:center;font-size:54px}
+.info{padding:14px}.info h3{font-size:16px;margin:0 0 5px}.desc{font-size:12px;color:var(--muted);min-height:32px}
+.price{font-weight:bold;color:#168b78;margin:10px 0}
+.info button{width:100%;border-radius:4px;text-transform:uppercase;letter-spacing:1px;font-size:11px;font-weight:bold}
+.section-title{font-family:Georgia,serif;font-weight:normal;margin:28px 0 14px;letter-spacing:.4px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:5px;padding:18px;margin-top:26px;box-shadow:0 8px 24px #163c3009}
+.cart-row{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid #e7f1ed;padding:12px 0}
+.qty{display:flex;align-items:center;gap:8px}.qty button{padding:5px 10px}
+.total{display:flex;justify-content:space-between;font-weight:bold;font-size:18px;padding:16px 0}
+label{display:block;font-size:13px;margin:12px 0 5px}
+input,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:4px;font:inherit;background:#fff}
+textarea{min-height:75px;resize:vertical}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.note{font-size:12px;color:var(--muted);line-height:1.6}.empty{text-align:center;color:var(--muted);padding:18px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#111b17;color:#c5f6eb;padding:12px 18px;border-radius:30px;display:none;z-index:5}
+@media(max-width:600px){.formgrid{grid-template-columns:1fr}.photo{height:145px}.wrap{padding-left:13px;padding-right:13px}}
+</style>
+</head>
+<body>
+<header>
+  <img class="logo" src="dolly-diva-logo.PNG" alt="Dolly Diva Pre-order logo">
+  <div class="tag">PRE-ORDER BOUTIQUE · EST. 2026</div>
+  <nav><a href="#shop">SHOP</a><a href="#howto">HOW TO ORDER</a><a href="#checkout">MY CART 🛒 <span id="navCount">0</span></a></nav>
+</header>
+<main class="wrap">
+  <section class="intro"><h1>Little things, lovely days ♡</h1><p>เลือกไอเทมน่ารักที่ชอบ แล้วส่งรายการสั่งซื้อผ่าน LINE ได้เลย</p></section>
+  <div class="toolbar" id="shop">
+    <div class="filters" id="filters"></div>
+    <button class="cart-open" onclick="document.getElementById('checkout').scrollIntoView({behavior:'smooth'})">🛒 ดูตะกร้า (<span id="count">0</span>)</button>
+  </div>
+  <div class="grid" id="products"></div>
+  <section class="panel" id="checkout">
+    <h2 class="section-title">Your Shopping Bag ♡</h2>
+    <div id="cartItems" class="empty">ยังไม่มีสินค้าในตะกร้า เลือกสินค้าที่ชอบได้เลยนะ</div>
+    <div class="total"><span>ยอดรวมสินค้า</span><span id="total">฿0</span></div>
+    <p class="note">* ยอดรวมยังไม่รวมค่าส่ง ร้านจะแจ้งยอดสุทธิและรายละเอียดรอบพรีออเดอร์ทาง LINE อีกครั้ง</p>
+    <h2 class="section-title">Order details</h2>
+    <div class="formgrid">
+      <div><label for="customer">ชื่อผู้สั่งซื้อ *</label><input id="customer" placeholder="ชื่อ-นามสกุล"></div>
+      <div><label for="phone">เบอร์โทรศัพท์ *</label><input id="phone" inputmode="tel" placeholder="08x-xxx-xxxx"></div>
+    </div>
+    <label for="address">ที่อยู่จัดส่ง *</label><textarea id="address" placeholder="บ้านเลขที่ ถนน ตำบล อำเภอ จังหวัด รหัสไปรษณีย์"></textarea>
+    <label for="extra">หมายเหตุ (ถ้ามี)</label><textarea id="extra" placeholder="สี / ลาย / รายละเอียดเพิ่มเติม"></textarea>
+    <button class="primary" style="width:100%;border-radius:12px;padding:14px;margin-top:14px" onclick="sendOrder()">ส่งรายการสั่งซื้อไป LINE ♡</button>
+    <p class="note">เมื่อกดปุ่ม เว็บไซต์จะคัดลอกรายการสั่งซื้อและเปิด LINE ร้าน จากนั้นกดวางข้อความและส่งให้ร้านด้วยตัวเอง การสั่งซื้อจะยังไม่สมบูรณ์จนกว่าร้านจะยืนยันออเดอร์</p>
+  </section>
+  <section class="panel" id="howto"><h2 class="section-title">How to order 🎀</h2>
+    <p>01 เลือกสินค้าและกด Add to bag</p><p>02 ตรวจสอบสินค้าและจำนวนในตะกร้า</p><p>03 กรอกชื่อ เบอร์โทร และที่อยู่จัดส่ง</p><p>04 กดส่งรายการไป LINE แล้ววางข้อความเพื่อส่งให้ร้าน</p>
+    <p class="note">LINE ร้าน: @aon2548kullaya</p>
+  </section>
+</main>
+<footer>୨୧ DOLLY DIVA · Thank you for supporting our little shop ♡</footer>
+<div class="toast" id="toast"></div>
+<script>
+// แก้ไขรายการสินค้า ราคา และหมวดหมู่ได้ในส่วนนี้
+const products = [
+ {id:1,name:"Phone Grip รุ่นน่ารัก",category:"Phone Grip",price:159,desc:"เกาะโทรศัพท์ดีไซน์น่ารัก",emoji:"🎀"},
+ {id:2,name:"พวงกุญแจ Cute Charm",category:"พวงกุญแจ",price:129,desc:"ไอเทมเติมความน่ารักให้กระเป๋า",emoji:"🧸"},
+ {id:3,name:"Butterbear Collection",category:"Butterbear",price:199,desc:"ของสะสมน่ารักจากคอลเลกชัน",emoji:"🐻"},
+ {id:4,name:"Secret Cute Item",category:"สินค้าอื่น ๆ",price:189,desc:"ไอเทมพิเศษประจำร้าน",emoji:"💗"}
+];
+const cart = {};
+let active = "ทั้งหมด";
+const money = n => "฿"+Number(n).toLocaleString("th-TH");
+function renderFilters(){
+ const cats=["ทั้งหมด",...new Set(products.map(p=>p.category))];
+ document.getElementById("filters").innerHTML=cats.map(c=>`<button class="pill ${c===active?'active':''}" onclick="active='${c}';render()">${c}</button>`).join("");
+}
+function render(){
+ renderFilters();
+ document.getElementById("products").innerHTML=products.filter(p=>active==="ทั้งหมด"||p.category===active).map(p=>`
+ <article class="product"><div class="photo">${p.emoji}</div><div class="info"><h3>${p.name}</h3><div class="desc">${p.desc}</div><div class="price">${money(p.price)}</div><button onclick="add(${p.id})">＋ Add to bag</button></div></article>`).join("");
+ renderCart();
+}
+function add(id){cart[id]=(cart[id]||0)+1;renderCart();toast("เพิ่มสินค้าลงตะกร้าแล้ว ♡")}
+function change(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];renderCart()}
+function renderCart(){
+ const entries=products.filter(p=>cart[p.id]);
+ const count=entries.reduce((s,p)=>s+cart[p.id],0);
+ document.getElementById("count").textContent=count;document.getElementById("navCount").textContent=count;
+ document.getElementById("cartItems").className=entries.length?"":"empty";
+ document.getElementById("cartItems").innerHTML=entries.length?entries.map(p=>`<div class="cart-row"><div><b>${p.name}</b><div class="note">${money(p.price)} × ${cart[p.id]}</div></div><div class="qty"><button onclick="change(${p.id},-1)">−</button><b>${cart[p.id]}</b><button onclick="change(${p.id},1)">＋</button></div></div>`).join(""):"ยังไม่มีสินค้าในตะกร้า เลือกสินค้าที่ชอบได้เลยนะ";
+ const total=entries.reduce((s,p)=>s+p.price*cart[p.id],0);document.getElementById("total").textContent=money(total);
+}
+function toast(t){const el=document.getElementById("toast");el.textContent=t;el.style.display="block";setTimeout(()=>el.style.display="none",1900)}
+async function sendOrder(){
+ const entries=products.filter(p=>cart[p.id]);
+ const name=document.getElementById("customer").value.trim(),phone=document.getElementById("phone").value.trim(),address=document.getElementById("address").value.trim();
+ if(!entries.length){alert("กรุณาเลือกสินค้าก่อนนะ");return}
+ if(!name||!phone||!address){alert("กรุณากรอกชื่อ เบอร์โทร และที่อยู่จัดส่งให้ครบ");return}
+ const total=entries.reduce((s,p)=>s+p.price*cart[p.id],0);
+ const lines=entries.map(p=>`- ${p.name} x ${cart[p.id]} = ${money(p.price*cart[p.id])}`);
+ const msg=`สวัสดีค่ะ Dolly Diva ♡ ขอPre-orderสินค้าค่ะ\n\n${lines.join("\n")}\n\nยอดรวมสินค้า: ${money(total)} (ยังไม่รวมค่าส่ง)\nชื่อ: ${name}\nเบอร์โทร: ${phone}\nที่อยู่: ${address}\nหมายเหตุ: ${document.getElementById("extra").value.trim()||"-"}\n\nรบกวนร้านตรวจสอบสินค้าและแจ้งยอดชำระด้วยค่ะ`;
+ try{await navigator.clipboard.writeText(msg);alert("คัดลอกรายการสั่งซื้อแล้วค่ะ กดวางข้อความใน LINE แล้วส่งให้ร้านได้เลย");}
+ catch(e){prompt("คัดลอกข้อความรายการสั่งซื้อด้านล่าง แล้วนำไปวางใน LINE:",msg)}
+ window.location.href="https://line.me/R/ti/p/@aon2548kullaya";
+}
+render();
+</script>
+</body>
+</html>
